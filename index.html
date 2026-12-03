@@ -1,0 +1,822 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>LAKABY — Essentials, Redefined.</title>
+
+  <!-- Google Fonts: Cormorant Garamond (light 300, regular 400, italic 400) & Montserrat (light 300, regular 400, medium 500) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,400&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            bone: '#EAE3DC',
+            taupe: '#8E7F72',
+            cognac: '#7A401B',
+            espresso: '#29201A',
+            obsidian: '#101010',
+          },
+          fontFamily: {
+            sans: ['"Montserrat"', 'sans-serif'],
+            serif: ['"Cormorant Garamond"', 'serif'],
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Strict Single-Viewport Lock & Centered 1672 x 941 Stage Host */
+    html, body {
+      width: 100vw;
+      height: 100vh;
+      height: 100dvh;
+      margin: 0;
+      padding: 0;
+      overflow: hidden;
+      background-color: #101010;
+      color: #EAE3DC;
+      font-family: 'Montserrat', sans-serif;
+      -webkit-font-smoothing: antialiased;
+      display: grid;
+      place-items: center;
+    }
+
+    /* Exact 1672 x 941 Pixel Ratio Proportional Stage (1px = 0.0598086cqw) */
+    #lakabyStage {
+      aspect-ratio: 1672 / 941;
+      width: min(100vw, calc(100vh * (1672 / 941)));
+      width: min(100vw, calc(100dvh * (1672 / 941)));
+      height: min(100vh, calc(100vw * (941 / 1672)));
+      height: min(100dvh, calc(100vw * (941 / 1672)));
+      container-type: size;
+      position: relative;
+      overflow: hidden;
+      background-color: #101010;
+      box-shadow: 0 0 0 1px rgba(234, 227, 220, 0.08);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 2.3923cqw; /* 40px at 1672x941 */
+    }
+
+    /* Full-Frame 1672 x 941 Editorial Campaign Layer */
+    .editorial-stage {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      overflow: hidden;
+      pointer-events: none;
+      background-color: #101010;
+    }
+
+    /* 100% Native Retina Resolution Edge-to-Edge Hero Photograph (Zero Cropping, Zero Filters) */
+    .editorial-photo {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center center;
+      display: block;
+      image-rendering: high-quality;
+      filter: none;
+      transform: none;
+    }
+
+    /* Localized Soft Radial Center Scrim Strictly Behind Central Typography Column */
+    .center-radial-scrim {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      background: radial-gradient(
+        ellipse 34% 48% at 50% 50%,
+        rgba(16, 16, 16, 0.44) 0%,
+        rgba(16, 16, 16, 0.18) 62%,
+        rgba(16, 16, 16, 0) 100%
+      );
+    }
+
+    /* Architectural 1px Inset Gallery Frame (2.392cqw / 40px at 1672x941) */
+    .gallery-inset-frame {
+      position: absolute;
+      inset: 2.3923cqw;
+      z-index: 2;
+      pointer-events: none;
+      border: 1px solid rgba(234, 227, 220, 0.12);
+    }
+
+    /* 0.837cqw (14px) L-Shaped Corner Registration Marks */
+    .reg-bracket {
+      position: absolute;
+      width: 0.8373cqw;
+      height: 0.8373cqw;
+      z-index: 3;
+      pointer-events: none;
+      border-color: rgba(234, 227, 220, 0.44);
+      border-style: solid;
+      border-width: 0;
+    }
+    .reg-tl { top: 2.3923cqw; left: 2.3923cqw; border-top-width: 1px; border-left-width: 1px; }
+    .reg-tr { top: 2.3923cqw; right: 2.3923cqw; border-top-width: 1px; border-right-width: 1px; }
+    .reg-bl { bottom: 2.3923cqw; left: 2.3923cqw; border-bottom-width: 1px; border-left-width: 1px; }
+    .reg-br { bottom: 2.3923cqw; right: 2.3923cqw; border-bottom-width: 1px; border-right-width: 1px; }
+
+    /* Monogram Path Reveal Animation */
+    @keyframes monogramUnveil {
+      0% {
+        opacity: 0;
+        stroke-dashoffset: 240;
+        fill-opacity: 0;
+      }
+      55% {
+        opacity: 1;
+        stroke-dashoffset: 0;
+        fill-opacity: 0.15;
+      }
+      100% {
+        opacity: 1;
+        stroke-dashoffset: 0;
+        fill-opacity: 1;
+      }
+    }
+
+    .monogram-path {
+      stroke: #EAE3DC;
+      stroke-width: 1.2;
+      stroke-dasharray: 240;
+      stroke-dashoffset: 240;
+      fill: #EAE3DC;
+      fill-opacity: 0;
+      animation: monogramUnveil 1.25s cubic-bezier(0.16, 1, 0.3, 1) 0.05s forwards;
+    }
+
+    /* Exact Proportional Display Headline Typography (5.263cqw / 88px at 1672x941) */
+    .poetic-headline {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 5.263cqw;
+      font-weight: 300;
+      line-height: 0.94;
+      letter-spacing: -0.02em;
+      color: #EAE3DC;
+      text-shadow: 0 0.24cqw 1.67cqw rgba(16, 16, 16, 0.45);
+    }
+
+    /* Staggered Fade-In Reveal on Load (Static Background Photo) */
+    @keyframes architecturalFadeIn {
+      0% {
+        opacity: 0;
+        transform: translateY(0.48cqw);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .reveal-step {
+      opacity: 0;
+      animation: architecturalFadeIn 0.85s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    .delay-1 { animation-delay: 0.06s; }
+    .delay-2 { animation-delay: 0.18s; }
+    .delay-3 { animation-delay: 0.28s; }
+    .delay-4 { animation-delay: 0.38s; }
+    .delay-5 { animation-delay: 0.50s; }
+    .delay-6 { animation-delay: 0.62s; }
+
+    /* Minimalist Link Hairline Underline Transition */
+    .editorial-link {
+      position: relative;
+      display: inline-block;
+    }
+    .editorial-link::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: -0.18cqw;
+      width: 100%;
+      height: 1px;
+      background-color: #EAE3DC;
+      transform: scaleX(0);
+      transform-origin: right center;
+      transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .editorial-link:hover::after {
+      transform: scaleX(1);
+      transform-origin: left center;
+    }
+
+    /* Gentle Horizontal Validation Shake */
+    @keyframes gentleShake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-0.36cqw); }
+      40% { transform: translateX(0.36cqw); }
+      60% { transform: translateX(-0.24cqw); }
+      80% { transform: translateX(0.24cqw); }
+    }
+    .animate-shake {
+      animation: gentleShake 0.42s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+    }
+
+    /* Custom Autofill Override for Frosted Obsidian Input */
+    input:-webkit-autofill,
+    input:-webkit-autofill:hover,
+    input:-webkit-autofill:focus {
+      -webkit-text-fill-color: #EAE3DC;
+      -webkit-box-shadow: 0 0 0px 1000px rgba(16, 16, 16, 0.9) inset;
+      transition: background-color 5000s ease-in-out 0s;
+    }
+  </style>
+</head>
+<body class="select-none">
+
+  <!-- =====================================================================
+       EXACT 1672 x 941 PIXEL RATIO PROPORTIONAL STAGE (#lakabyStage)
+       ===================================================================== -->
+  <main id="lakabyStage" aria-label="LAKABY Pre-Launch Stage">
+
+    <!-- LAYER 0: 100% NATIVE RETINA EDGE-TO-EDGE 1672x941 CAMPAIGN PHOTOGRAPH -->
+    <div id="editorial-stage" class="editorial-stage" aria-hidden="true">
+      <img
+        id="heroBg"
+        src="https://i.postimg.cc/Rh65P3QH/lakaby.png"
+        alt="LAKABY Editorial Campaign"
+        class="editorial-photo"
+        decoding="async"
+        fetchpriority="high"
+      />
+    </div>
+
+    <!-- LAYER 1: LOCALIZED SOFT RADIAL CENTER SCRIM -->
+    <div class="center-radial-scrim" aria-hidden="true"></div>
+
+    <!-- LAYER 2 & 3: INSET 1PX GALLERY FRAME & 14PX L-SHAPED REGISTRATION MARKS -->
+    <div class="gallery-inset-frame" aria-hidden="true"></div>
+    <div class="reg-bracket reg-tl" aria-hidden="true"></div>
+    <div class="reg-bracket reg-tr" aria-hidden="true"></div>
+    <div class="reg-bracket reg-bl" aria-hidden="true"></div>
+    <div class="reg-bracket reg-br" aria-hidden="true"></div>
+
+    <!-- Hidden Local Photo File Input -->
+    <input
+      id="photoInput"
+      type="file"
+      accept="image/*"
+      class="hidden"
+      aria-label="Replace Photo"
+    />
+
+    <!-- -------------------------------------------------------------------
+         TOP PERIMETER BAR (SCALED PROPORTIONALLY IN cqw)
+         ------------------------------------------------------------------- -->
+    <header
+      style="padding: 1.555cqw 1.914cqw 0 1.914cqw;"
+      class="relative z-10 w-full flex items-start justify-between reveal-step delay-6"
+    >
+      <!-- Top-Left Corner: ESSENTIALS, REDEFINED. above pulsing dot + PRIVATE PREVIEW -->
+      <div style="gap: 0.42cqw;" class="flex flex-col">
+        <p style="font-size: 0.658cqw;" class="font-normal uppercase tracking-[0.28em] text-bone leading-none">
+          ESSENTIALS, REDEFINED.
+        </p>
+        <div style="gap: 0.48cqw;" class="flex items-center">
+          <span style="width: 0.478cqw; height: 0.478cqw;" class="relative flex shrink-0" aria-hidden="true">
+            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-cognac opacity-80"></span>
+            <span style="width: 0.478cqw; height: 0.478cqw;" class="relative inline-flex rounded-full bg-cognac"></span>
+          </span>
+          <span style="font-size: 0.622cqw;" class="font-normal uppercase tracking-[0.24em] text-bone/85 leading-none">
+            PRIVATE PREVIEW
+          </span>
+        </div>
+      </div>
+
+      <!-- Top-Right Corner: MANIFESTO + Discreet REPLACE PHOTO Trigger -->
+      <div style="gap: 1.256cqw;" class="flex items-center shrink-0">
+        <button
+          id="open-manifesto-top"
+          type="button"
+          style="font-size: 0.658cqw;"
+          class="editorial-link font-normal uppercase tracking-[0.26em] text-bone/90 hover:text-bone transition-colors cursor-pointer focus:outline-none"
+        >
+          MANIFESTO
+        </button>
+
+        <button
+          id="bg-upload-trigger"
+          type="button"
+          title="Replace Photo"
+          aria-label="Replace Photo"
+          style="gap: 0.42cqw; padding: 0.418cqw 0.718cqw;"
+          class="group inline-flex items-center border border-bone/25 bg-obsidian/65 backdrop-blur-md text-bone/80 hover:text-bone hover:border-bone/60 transition-colors duration-300 focus:outline-none cursor-pointer"
+        >
+          <svg style="width: 0.837cqw; height: 0.837cqw;" class="shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>
+            <circle cx="12" cy="13" r="4"></circle>
+          </svg>
+          <span style="font-size: 0.598cqw;" class="font-normal uppercase tracking-[0.24em] leading-none">
+            REPLACE PHOTO
+          </span>
+        </button>
+      </div>
+    </header>
+
+    <!-- -------------------------------------------------------------------
+         CENTERPIECE LOCKUP & FROSTED-OBSIDIAN WAITLIST FORM
+         ------------------------------------------------------------------- -->
+    <section
+      aria-label="LAKABY Launch"
+      style="max-width: 43.06cqw;"
+      class="relative z-10 w-full mx-auto flex flex-col items-center text-center my-auto"
+    >
+
+      <!-- 1. Custom Inline SVG Notched 'Λ' Monogram (2.033cqw x 2.273cqw / 34px x 38px) -->
+      <div style="margin-bottom: 0.778cqw;" class="reveal-step delay-1">
+        <svg
+          style="width: 2.033cqw; height: 2.273cqw;"
+          class="text-bone"
+          viewBox="0 0 60 66"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+          role="img"
+          aria-label="LAKABY Monogram"
+        >
+          <path
+            class="monogram-path"
+            d="M30 3L3 63H12.2L30 22.8L44.2 54.5H36.8L40.4 63H57L30 3Z"
+          />
+        </svg>
+      </div>
+
+      <!-- 2. Custom Inline SVG Geometric Wordmark "L Λ K Λ B Y" (11.722cqw x 1.316cqw / 196px x 22px) -->
+      <div style="margin-bottom: 1.076cqw;" class="reveal-step delay-2">
+        <svg
+          style="width: 11.722cqw; height: 1.316cqw;"
+          class="text-bone mx-auto"
+          viewBox="0 0 364 26"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+          role="img"
+          aria-label="LAKABY"
+        >
+          <!-- L -->
+          <path d="M2 2H5.2V21.2H19.5V24H2V2Z" fill="#EAE3DC" />
+          <!-- Λ (First Notched Architectural Apex) -->
+          <path d="M74.5 1.5L62.5 24H66.6L74.5 9.1L80.7 20.6H77.4L79 24H86.5L74.5 1.5Z" fill="#EAE3DC" />
+          <!-- K -->
+          <path d="M132 2H135.2V12.4L147.2 2H151.5L138.6 12.9L152.2 24H147.7L135.2 13.7V24H132V2Z" fill="#EAE3DC" />
+          <!-- Λ (Second Notched Architectural Apex) -->
+          <path d="M207.5 1.5L195.5 24H199.6L207.5 9.1L213.7 20.6H210.4L212 24H219.5L207.5 1.5Z" fill="#EAE3DC" />
+          <!-- B -->
+          <path d="M266 2H276.8C281.4 2 284.2 4.3 284.2 7.8C284.2 10.4 282.5 12.1 280.1 12.7C283.1 13.3 285.1 15.3 285.1 18.2C285.1 22 282 24 277.1 24H266V2ZM276.4 11.5C279.3 11.5 281 10.2 281 8.1C281 6 279.3 4.7 276.4 4.7H269.2V11.5H276.4ZM276.9 21.3C280 21.3 281.8 20.1 281.8 17.9C281.8 15.7 279.9 14.2 276.7 14.2H269.2V21.3H276.9Z" fill="#EAE3DC" />
+          <!-- Y -->
+          <path d="M342.4 14.8L333.2 2H337L344.1 12L351.2 2H355L345.7 14.8V24H342.4V14.8Z" fill="#EAE3DC" />
+        </svg>
+      </div>
+
+      <!-- 3. Subtle 1px Horizontal Hairline Accent (2.632cqw / 44px wide) -->
+      <div
+        style="width: 2.632cqw; height: 1px; margin-bottom: 1.076cqw; background: rgba(234, 227, 220, 0.34);"
+        class="reveal-step delay-3"
+        aria-hidden="true"
+      ></div>
+
+      <!-- 4. Micro-Eyebrow in Montserrat (0.688cqw / 11.5px, uppercase, tracking 0.34em) -->
+      <p
+        style="font-size: 0.688cqw; margin-bottom: 0.718cqw;"
+        class="font-sans font-medium uppercase tracking-[0.34em] text-bone/[0.88] leading-relaxed pl-[0.34em] reveal-step delay-3"
+      >
+        THE WAIT IS PART OF THE STORY
+      </p>
+
+      <!-- 5. Display Headline in Cormorant Garamond Light (5.263cqw / 88px at 1672x941) -->
+      <h1 style="margin-bottom: 0.897cqw;" class="poetic-headline reveal-step delay-4">
+        <span class="block font-light">Something</span>
+        <span class="block font-light">is <span style="font-style: italic; font-weight: 300;">taking shape.</span></span>
+      </h1>
+
+      <!-- 6. Poetic Subtitle in Montserrat Light (0.837cqw / 14px, tracking 0.06em) -->
+      <p
+        style="font-size: 0.837cqw; max-width: 26.32cqw; margin-bottom: 1.435cqw;"
+        class="font-sans font-light tracking-[0.06em] text-bone/[0.82] leading-relaxed reveal-step delay-4"
+      >
+        Quiet silhouettes, tactile craft, and enduring form.
+      </p>
+
+      <!-- 7. Frosted-Obsidian Waitlist Form (25.12cqw / 420px wide, 2.99cqw / 50px tall) -->
+      <div style="max-width: 25.12cqw;" class="w-full reveal-step delay-5">
+        <div id="waitlist-form-wrap" class="transition-opacity duration-300">
+          <form id="waitlist-form" novalidate class="w-full">
+            <div
+              id="input-group"
+              style="height: 2.99cqw; background: rgba(16, 16, 16, 0.72); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border: 1px solid rgba(234, 227, 220, 0.28);"
+              class="flex items-center justify-between w-full overflow-hidden transition-colors duration-300 focus-within:border-bone/75"
+            >
+              <input
+                id="waitlist-email"
+                type="email"
+                required
+                autocomplete="email"
+                aria-label="Enter your email for private access"
+                placeholder="Enter your email for private access"
+                style="padding-left: 1.076cqw; padding-right: 1.076cqw; font-size: 0.778cqw;"
+                class="w-full h-full bg-transparent font-sans font-light not-italic text-bone placeholder:text-bone/60 placeholder:not-italic focus:outline-none select-text"
+              />
+
+              <!-- Flush Right Submit Button (width 3.23cqw / 54px, background #EAE3DC, color #101010) -->
+              <button
+                type="submit"
+                aria-label="Submit email for private access"
+                style="width: 3.23cqw; height: 2.99cqw;"
+                class="group shrink-0 bg-bone text-obsidian flex items-center justify-center hover:bg-white transition-colors duration-300 focus:outline-none cursor-pointer"
+              >
+                <svg
+                  style="width: 1.017cqw; height: 1.017cqw;"
+                  class="transition-transform duration-300 ease-out group-hover:translate-x-[0.18cqw]"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="#101010"
+                  stroke-width="1.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <line x1="5" y1="12" x2="19" y2="12"></line>
+                  <polyline points="12 5 19 12 12 19"></polyline>
+                </svg>
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Confirmation State -->
+        <div
+          id="waitlist-success"
+          style="min-height: 2.99cqw; padding: 0.718cqw 1.076cqw; background: rgba(16, 16, 16, 0.80); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border: 1px solid rgba(234, 227, 220, 0.28);"
+          class="hidden opacity-0 transition-opacity duration-50 flex flex-col items-center justify-center"
+        >
+          <p style="font-size: 0.646cqw;" class="font-medium uppercase tracking-[0.2em] text-bone leading-relaxed">
+            YOU ARE ON THE PRIVATE LIST &mdash; WE WILL REACH OUT BEFORE LAUNCH.
+          </p>
+          <button
+            id="reset-waitlist-btn"
+            type="button"
+            style="margin-top: 0.24cqw; font-size: 0.586cqw;"
+            class="font-normal uppercase tracking-[0.24em] text-bone/60 hover:text-bone underline underline-offset-4 transition-colors cursor-pointer focus:outline-none"
+          >
+            Reset
+          </button>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- -------------------------------------------------------------------
+         BOTTOM PERIMETER BAR (SCALED PROPORTIONALLY IN cqw)
+         ------------------------------------------------------------------- -->
+    <footer
+      style="padding: 0 1.914cqw 1.555cqw 1.914cqw;"
+      class="relative z-10 w-full flex items-end justify-between reveal-step delay-6"
+    >
+      <!-- Bottom-Left Corner: Stacked LAUNCHING SOON above © 2026 LAKABY -->
+      <div style="gap: 0.36cqw;" class="flex flex-col items-start">
+        <span style="font-size: 0.658cqw;" class="font-normal uppercase tracking-[0.28em] text-bone leading-none">
+          LAUNCHING SOON
+        </span>
+        <span style="font-size: 0.598cqw;" class="font-normal uppercase tracking-[0.22em] text-bone/[0.55] leading-none">
+          &copy; 2026 LAKABY
+        </span>
+      </div>
+
+      <!-- Bottom-Right Corner: INSTAGRAM and FACEBOOK -->
+      <nav aria-label="Social Links" style="gap: 1.376cqw;" class="flex items-center">
+        <a
+          href="https://instagram.com"
+          target="_blank"
+          rel="noopener noreferrer"
+          style="font-size: 0.658cqw;"
+          class="editorial-link font-normal uppercase tracking-[0.26em] text-bone/85 hover:text-bone transition-colors"
+        >
+          INSTAGRAM
+        </a>
+        <a
+          href="https://facebook.com"
+          target="_blank"
+          rel="noopener noreferrer"
+          style="font-size: 0.658cqw;"
+          class="editorial-link font-normal uppercase tracking-[0.26em] text-bone/85 hover:text-bone transition-colors"
+        >
+          FACEBOOK
+        </a>
+      </nav>
+    </footer>
+
+    <!-- ===================================================================
+         INTERACTIVE MANIFESTO & TACTILE MATERIAL PALETTE MODAL (SCOPED IN STAGE)
+         =================================================================== -->
+    <div
+      id="manifesto-modal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="manifesto-heading"
+      style="padding: 1.5cqw; background: rgba(16, 16, 16, 0.88); backdrop-filter: blur(22px); -webkit-backdrop-filter: blur(22px);"
+      class="absolute inset-0 z-50 hidden items-center justify-center opacity-0 transition-opacity duration-300"
+    >
+      <div
+        id="manifesto-card"
+        style="max-width: 32.3cqw; padding: 2.63cqw 2.63cqw; background: rgba(16, 16, 16, 0.94); border: 1px solid rgba(234, 227, 220, 0.18);"
+        class="relative w-full text-center shadow-2xl transform translate-y-2 transition-transform duration-300"
+      >
+        <!-- Close Button (×) -->
+        <button
+          id="close-manifesto-btn"
+          type="button"
+          aria-label="Close Manifesto Modal"
+          style="top: 0.96cqw; right: 0.96cqw; padding: 0.48cqw; font-size: 1.196cqw;"
+          class="absolute text-bone/65 hover:text-bone transition-colors cursor-pointer focus:outline-none leading-none"
+        >
+          &times;
+        </button>
+
+        <!-- Notched Λ Emblem -->
+        <div style="margin-bottom: 0.96cqw;" class="flex justify-center">
+          <svg style="width: 1.435cqw; height: 1.675cqw;" class="text-bone" viewBox="0 0 60 66" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M30 3L3 63H12.2L30 22.8L44.2 54.5H36.8L40.4 63H57L30 3Z" fill="#EAE3DC" />
+          </svg>
+        </div>
+
+        <p style="font-size: 1.017cqw; margin-bottom: 0.24cqw;" class="font-serif italic text-taupe tracking-[0.04em]">
+          The House Philosophy
+        </p>
+        <h2
+          id="manifesto-heading"
+          style="font-size: 0.658cqw; margin-bottom: 1.196cqw;"
+          class="font-normal uppercase tracking-[0.34em] text-bone/75 pl-[0.34em]"
+        >
+          MANIFESTO &middot; MATERIAL ARCHIVE
+        </h2>
+
+        <!-- Brand Statement -->
+        <p style="font-size: 0.927cqw; max-width: 26.6cqw;" class="font-light text-bone leading-[1.8] tracking-[0.01em] mx-auto">
+          LAKABY is a contemporary fashion house built around elevated essentials. Clean architecture, thoughtful craftsmanship, and understated form&mdash;designed to move seamlessly from garment to detail.
+        </p>
+
+        <!-- Hairline Separator -->
+        <div style="width: 2.39cqw; height: 1px; margin-top: 1.435cqw; margin-bottom: 1.435cqw;" class="bg-bone/20 mx-auto" aria-hidden="true"></div>
+
+        <!-- Interactive 5-Swatch Tactile Material Palette -->
+        <div class="text-left">
+          <div style="margin-bottom: 0.718cqw;" class="flex items-center justify-between">
+            <span style="font-size: 0.598cqw;" class="font-normal uppercase tracking-[0.28em] text-bone/60">
+              TACTILE MATERIAL PALETTE
+            </span>
+            <span id="swatch-hex-readout" style="font-size: 0.622cqw;" class="font-normal uppercase tracking-[0.22em] text-bone tabular-nums">
+              RAW BONE &middot; #EAE3DC
+            </span>
+          </div>
+
+          <!-- 5 Swatches -->
+          <div id="swatch-bar" style="gap: 0.598cqw; margin-bottom: 0.837cqw;" class="grid grid-cols-5">
+            <button
+              type="button"
+              data-name="RAW BONE"
+              data-hex="#EAE3DC"
+              data-note="Unbleached organic cotton, raw alabaster linen, and architectural limestone."
+              style="height: 2.632cqw; background-color: #EAE3DC;"
+              aria-label="Raw Bone #EAE3DC"
+              class="swatch-btn ring-1 ring-bone ring-offset-2 ring-offset-obsidian transition-transform duration-200 hover:scale-[1.03] cursor-pointer focus:outline-none"
+            ></button>
+            <button
+              type="button"
+              data-name="WARM CONCRETE"
+              data-hex="#8E7F72"
+              data-note="Sun-cast travertine concrete, brushed mineral twill, and muted earth."
+              style="height: 2.632cqw; background-color: #8E7F72;"
+              aria-label="Warm Concrete #8E7F72"
+              class="swatch-btn border border-bone/20 transition-transform duration-200 hover:scale-[1.03] cursor-pointer focus:outline-none"
+            ></button>
+            <button
+              type="button"
+              data-name="SADDLE COGNAC"
+              data-hex="#7A401B"
+              data-note="Full-grain burnished saddle hide, warm amber patina, and tactile edge paint."
+              style="height: 2.632cqw; background-color: #7A401B;"
+              aria-label="Saddle Cognac #7A401B"
+              class="swatch-btn border border-bone/20 transition-transform duration-200 hover:scale-[1.03] cursor-pointer focus:outline-none"
+            ></button>
+            <button
+              type="button"
+              data-name="ROASTED ESPRESSO"
+              data-hex="#29201A"
+              data-note="Deep roasted umber leather, dense gabardine weave, and late-afternoon shadow."
+              style="height: 2.632cqw; background-color: #29201A;"
+              aria-label="Roasted Espresso #29201A"
+              class="swatch-btn border border-bone/20 transition-transform duration-200 hover:scale-[1.03] cursor-pointer focus:outline-none"
+            ></button>
+            <button
+              type="button"
+              data-name="MATTE OBSIDIAN"
+              data-hex="#101010"
+              data-note="Matte volcanic wool, structured outerwear drape, and quiet monochrome depth."
+              style="height: 2.632cqw; background-color: #101010;"
+              aria-label="Matte Obsidian #101010"
+              class="swatch-btn border border-bone/25 transition-transform duration-200 hover:scale-[1.03] cursor-pointer focus:outline-none"
+            ></button>
+          </div>
+
+          <!-- Texture Note Readout -->
+          <p id="swatch-mood-note" style="font-size: 0.897cqw; min-height: 2.51cqw;" class="font-serif italic text-bone/85 leading-relaxed">
+            Unbleached organic cotton, raw alabaster linen, and architectural limestone.
+          </p>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- =====================================================================
+       JAVASCRIPT: SILENT IMAGE FALLBACK, PHOTO REPLACE, WAITLIST & MODAL
+       ===================================================================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      /* -------------------------------------------------------------------
+         1. Silent External Fallback & Lossless Local Photo Uploader + Drag-Drop
+         ------------------------------------------------------------------- */
+      const SILENT_FALLBACK_URL = 'https://images.unsplash.com/photo-1509631179647-0177331693ae?auto=format&fit=crop&w=3840&q=100';
+      const stage = document.getElementById('lakabyStage');
+      const heroBg = document.getElementById('heroBg');
+      const uploadTrigger = document.getElementById('bg-upload-trigger');
+      const photoInput = document.getElementById('photoInput');
+
+      let activeObjectUrl = null;
+      let fallbackUsed = false;
+
+      function applyLocalFile(file) {
+        if (!file || !file.type || !file.type.startsWith('image/')) return;
+        if (activeObjectUrl) {
+          URL.revokeObjectURL(activeObjectUrl);
+        }
+        activeObjectUrl = URL.createObjectURL(file);
+        heroBg.src = activeObjectUrl;
+      }
+
+      heroBg.addEventListener('error', function () {
+        if (!fallbackUsed && !activeObjectUrl) {
+          fallbackUsed = true;
+          heroBg.src = SILENT_FALLBACK_URL;
+        }
+      });
+
+      uploadTrigger.addEventListener('click', function () {
+        photoInput.click();
+      });
+
+      photoInput.addEventListener('change', function (e) {
+        const file = e.target.files && e.target.files[0];
+        applyLocalFile(file);
+      });
+
+      /* Drag-and-drop lossless local image preview on #lakabyStage */
+      ['dragenter', 'dragover'].forEach(function (evtName) {
+        stage.addEventListener(evtName, function (e) {
+          e.preventDefault();
+          e.stopPropagation();
+        });
+      });
+
+      stage.addEventListener('drop', function (e) {
+        e.preventDefault();
+        e.stopPropagation();
+        const file = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+        applyLocalFile(file);
+      });
+
+      /* -------------------------------------------------------------------
+         2. Waitlist Form Validation, Horizontal Shake & Confirmation State
+         ------------------------------------------------------------------- */
+      const form = document.getElementById('waitlist-form');
+      const emailInput = document.getElementById('waitlist-email');
+      const inputGroup = document.getElementById('input-group');
+      const formWrap = document.getElementById('waitlist-form-wrap');
+      const successWrap = document.getElementById('waitlist-success');
+      const resetBtn = document.getElementById('reset-waitlist-btn');
+
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        const value = emailInput.value.trim();
+        const isValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
+
+        if (!isValid) {
+          inputGroup.classList.remove('animate-shake');
+          inputGroup.style.borderColor = '#7A401B';
+          void inputGroup.offsetWidth;
+          inputGroup.classList.add('animate-shake');
+          emailInput.focus();
+          return;
+        }
+
+        inputGroup.style.borderColor = 'rgba(234, 227, 220, 0.28)';
+        formWrap.classList.add('opacity-0', 'pointer-events-none');
+        setTimeout(function () {
+          formWrap.classList.add('hidden');
+          successWrap.classList.remove('hidden');
+          requestAnimationFrame(function () {
+            successWrap.classList.remove('opacity-0');
+          });
+        }, 260);
+      });
+
+      emailInput.addEventListener('input', function () {
+        inputGroup.style.borderColor = 'rgba(234, 227, 220, 0.28)';
+      });
+
+      resetBtn.addEventListener('click', function () {
+        successWrap.classList.add('opacity-0');
+        setTimeout(function () {
+          successWrap.classList.add('hidden');
+          emailInput.value = '';
+          formWrap.classList.remove('hidden', 'pointer-events-none');
+          requestAnimationFrame(function () {
+            formWrap.classList.remove('opacity-0');
+            emailInput.focus();
+          });
+        }, 240);
+      });
+
+      /* -------------------------------------------------------------------
+         3. Interactive Manifesto & Tactile Material Palette Modal
+         ------------------------------------------------------------------- */
+      const openManifestoTop = document.getElementById('open-manifesto-top');
+      const closeManifestoBtn = document.getElementById('close-manifesto-btn');
+      const manifestoModal = document.getElementById('manifesto-modal');
+      const manifestoCard = document.getElementById('manifesto-card');
+
+      function openManifesto() {
+        manifestoModal.classList.remove('hidden');
+        manifestoModal.classList.add('flex');
+        requestAnimationFrame(function () {
+          manifestoModal.classList.remove('opacity-0');
+          manifestoCard.classList.remove('translate-y-2');
+          manifestoCard.classList.add('translate-y-0');
+        });
+      }
+
+      function closeManifesto() {
+        manifestoModal.classList.add('opacity-0');
+        manifestoCard.classList.remove('translate-y-0');
+        manifestoCard.classList.add('translate-y-2');
+        setTimeout(function () {
+          manifestoModal.classList.add('hidden');
+          manifestoModal.classList.remove('flex');
+        }, 260);
+      }
+
+      openManifestoTop.addEventListener('click', openManifesto);
+      closeManifestoBtn.addEventListener('click', closeManifesto);
+
+      manifestoModal.addEventListener('click', function (e) {
+        if (e.target === manifestoModal) {
+          closeManifesto();
+        }
+      });
+
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && !manifestoModal.classList.contains('hidden')) {
+          closeManifesto();
+        }
+      });
+
+      /* Interactive 5-Swatch Tactile Material Palette */
+      const swatchButtons = document.querySelectorAll('.swatch-btn');
+      const hexReadout = document.getElementById('swatch-hex-readout');
+      const moodNote = document.getElementById('swatch-mood-note');
+
+      function activateSwatch(btn) {
+        swatchButtons.forEach(function (item) {
+          item.classList.remove('ring-1', 'ring-bone', 'ring-offset-2', 'ring-offset-obsidian');
+        });
+        btn.classList.add('ring-1', 'ring-bone', 'ring-offset-2', 'ring-offset-obsidian');
+        hexReadout.textContent = btn.dataset.name + ' \u00B7 ' + btn.dataset.hex;
+        moodNote.textContent = btn.dataset.note;
+      }
+
+      swatchButtons.forEach(function (btn) {
+        btn.addEventListener('mouseenter', function () {
+          activateSwatch(btn);
+        });
+        btn.addEventListener('click', function () {
+          activateSwatch(btn);
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
