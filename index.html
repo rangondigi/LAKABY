@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>LAKABY — Essentials, Redefined.</title>
 
   <!-- Google Fonts: Cormorant Garamond (light 300, regular 400, italic 400) & Montserrat (light 300, regular 400, medium 500) -->
@@ -33,104 +33,242 @@
   </script>
 
   <style>
-    /* Strict Single-Viewport Lock & Centered 1672 x 941 Stage Host */
+    /* Base Viewport & Matte Obsidian Foundation */
     html, body {
-      width: 100vw;
-      height: 100vh;
-      height: 100dvh;
+      width: 100%;
+      min-height: 100vh;
+      min-height: 100dvh;
       margin: 0;
       padding: 0;
-      overflow: hidden;
       background-color: #101010;
       color: #EAE3DC;
       font-family: 'Montserrat', sans-serif;
       -webkit-font-smoothing: antialiased;
-      display: grid;
-      place-items: center;
+      overflow-x: hidden;
     }
 
-    /* Exact 1672 x 941 Pixel Ratio Proportional Stage (1px = 0.0598086cqw) */
+    /* Main Responsive Stage */
     #lakabyStage {
-      aspect-ratio: 1672 / 941;
-      width: min(100vw, calc(100vh * (1672 / 941)));
-      width: min(100vw, calc(100dvh * (1672 / 941)));
-      height: min(100vh, calc(100vw * (941 / 1672)));
-      height: min(100dvh, calc(100vw * (941 / 1672)));
-      container-type: size;
       position: relative;
-      overflow: hidden;
+      width: 100%;
+      min-height: 100vh;
+      min-height: 100dvh;
       background-color: #101010;
-      box-shadow: 0 0 0 1px rgba(234, 227, 220, 0.08);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      padding: 2.3923cqw; /* 40px at 1672x941 */
-    }
-
-    /* Full-Frame 1672 x 941 Editorial Campaign Layer */
-    .editorial-stage {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      z-index: 0;
       overflow: hidden;
-      pointer-events: none;
-      background-color: #101010;
     }
 
-    /* 100% Native Retina Resolution Edge-to-Edge Hero Photograph (Zero Cropping, Zero Filters) */
-    .editorial-photo {
+    /* 100% Native Retina Resolution Photograph Rules (Zero Filters, Zero Scaling Blur) */
+    .native-editorial-img {
       width: 100%;
       height: 100%;
-      object-fit: cover;
-      object-position: center center;
       display: block;
       image-rendering: high-quality;
       filter: none;
       transform: none;
     }
 
-    /* Localized Soft Radial Center Scrim Strictly Behind Central Typography Column */
-    .center-radial-scrim {
-      position: absolute;
-      inset: 0;
-      z-index: 1;
-      pointer-events: none;
-      background: radial-gradient(
-        ellipse 34% 48% at 50% 50%,
-        rgba(16, 16, 16, 0.44) 0%,
-        rgba(16, 16, 16, 0.18) 62%,
-        rgba(16, 16, 16, 0) 100%
-      );
+    /* =====================================================================
+       DESKTOP & LANDSCAPE VIEWPORTS (min-aspect-ratio: 11/10)
+       Full-Bleed 16:9 Stage (100vw x 100dvh) + Localized Radial Center Scrim
+       ===================================================================== */
+    @media (min-aspect-ratio: 11/10) {
+      html, body {
+        height: 100vh;
+        height: 100dvh;
+        overflow: hidden;
+      }
+
+      #lakabyStage {
+        height: 100vh;
+        height: 100dvh;
+        padding: 28px;
+      }
+
+      .desktop-hero-layer {
+        display: block;
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        z-index: 0;
+        pointer-events: none;
+        background-color: #101010;
+      }
+
+      .desktop-hero-layer .native-editorial-img {
+        object-fit: cover;
+        object-position: center center;
+      }
+
+      /* Localized Soft Radial Center Scrim Strictly Behind Central Typography Column */
+      .desktop-center-scrim {
+        display: block;
+        position: absolute;
+        inset: 0;
+        z-index: 1;
+        pointer-events: none;
+        background: radial-gradient(
+          ellipse 36% 50% at 50% 50%,
+          rgba(16, 16, 16, 0.48) 0%,
+          rgba(16, 16, 16, 0.20) 62%,
+          rgba(16, 16, 16, 0) 100%
+        );
+      }
+
+      .mobile-gallery-wrapper {
+        display: none;
+      }
+
+      /* Outer 1px Inset Gallery Border & 14px L-Shaped Registration Marks (28px inset) */
+      .gallery-inset-frame {
+        inset: 28px;
+      }
+      .reg-tl { top: 28px; left: 28px; width: 14px; height: 14px; }
+      .reg-tr { top: 28px; right: 28px; width: 14px; height: 14px; }
+      .reg-bl { bottom: 28px; left: 28px; width: 14px; height: 14px; }
+      .reg-br { bottom: 28px; right: 28px; width: 14px; height: 14px; }
+
+      .stage-header {
+        padding: 18px 22px 0 22px;
+      }
+
+      .stage-centerpiece {
+        margin-top: auto;
+        margin-bottom: auto;
+        padding: 0 24px;
+      }
+
+      .stage-footer {
+        padding: 0 22px 18px 22px;
+      }
+
+      .poetic-headline {
+        font-size: clamp(3.3rem, 5.4vw, 5.5rem);
+      }
     }
 
-    /* Architectural 1px Inset Gallery Frame (2.392cqw / 40px at 1672x941) */
+    /* =====================================================================
+       MOBILE & PORTRAIT VIEWPORTS (max-aspect-ratio: 11/10)
+       Reframed Architectural 4:3 Gallery Stage + Matte Obsidian Lower Canvas
+       ===================================================================== */
+    @media (max-aspect-ratio: 11/10) {
+      #lakabyStage {
+        padding: 12px;
+      }
+
+      .desktop-hero-layer,
+      .desktop-center-scrim {
+        display: none;
+      }
+
+      /* Outer 1px Inset Gallery Border & 12px L-Shaped Registration Marks (12px inset) */
+      .gallery-inset-frame {
+        inset: 12px;
+      }
+      .reg-tl { top: 12px; left: 12px; width: 12px; height: 12px; }
+      .reg-tr { top: 12px; right: 12px; width: 12px; height: 12px; }
+      .reg-bl { bottom: 12px; left: 12px; width: 12px; height: 12px; }
+      .reg-br { bottom: 12px; right: 12px; width: 12px; height: 12px; }
+
+      .stage-header {
+        padding: 12px 12px 10px 12px;
+      }
+
+      /* Dedicated 4:3 Architectural Gallery Frame (margin: 0 20px) */
+      .mobile-gallery-wrapper {
+        display: block;
+        position: relative;
+        z-index: 2;
+        width: calc(100% - 40px);
+        max-width: 620px;
+        aspect-ratio: 4 / 3;
+        margin: 2px auto 0 auto;
+        background-color: #101010;
+        border: 1px solid rgba(234, 227, 220, 0.16);
+        overflow: hidden;
+        flex-shrink: 0;
+      }
+
+      .mobile-gallery-wrapper .native-editorial-img {
+        object-fit: contain;
+        object-position: center center;
+      }
+
+      /* Subtle Inner Corner Registration Brackets inside 4:3 Frame */
+      .frame-bracket {
+        position: absolute;
+        width: 10px;
+        height: 10px;
+        z-index: 3;
+        pointer-events: none;
+        border-color: rgba(234, 227, 220, 0.52);
+        border-style: solid;
+        border-width: 0;
+      }
+      .fb-tl { top: 7px; left: 7px; border-top-width: 1px; border-left-width: 1px; }
+      .fb-tr { top: 7px; right: 7px; border-top-width: 1px; border-right-width: 1px; }
+      .fb-bl { bottom: 7px; left: 7px; border-bottom-width: 1px; border-left-width: 1px; }
+      .fb-br { bottom: 7px; right: 7px; border-bottom-width: 1px; border-right-width: 1px; }
+
+      /* Delicate Bottom Vignette Transition into #101010 Lower Stage */
+      .mobile-frame-vignette {
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        height: 28%;
+        z-index: 2;
+        pointer-events: none;
+        background: linear-gradient(
+          to bottom,
+          rgba(16, 16, 16, 0) 0%,
+          rgba(16, 16, 16, 0.55) 68%,
+          rgba(16, 16, 16, 0.96) 100%
+        );
+      }
+
+      /* Centerpiece Bridges Bottom Edge of 4:3 Frame */
+      .stage-centerpiece {
+        margin-top: -22px;
+        margin-bottom: auto;
+        padding: 0 18px 16px 18px;
+      }
+
+      .stage-footer {
+        padding: 8px 12px 10px 12px;
+      }
+
+      .poetic-headline {
+        font-size: clamp(2.35rem, 9.2vw, 3.3rem);
+      }
+    }
+
+    /* Architectural 1px Outer Gallery Frame */
     .gallery-inset-frame {
       position: absolute;
-      inset: 2.3923cqw;
       z-index: 2;
       pointer-events: none;
       border: 1px solid rgba(234, 227, 220, 0.12);
     }
 
-    /* 0.837cqw (14px) L-Shaped Corner Registration Marks */
+    /* Outer L-Shaped Corner Registration Marks */
     .reg-bracket {
       position: absolute;
-      width: 0.8373cqw;
-      height: 0.8373cqw;
       z-index: 3;
       pointer-events: none;
-      border-color: rgba(234, 227, 220, 0.44);
+      border-color: rgba(234, 227, 220, 0.42);
       border-style: solid;
       border-width: 0;
     }
-    .reg-tl { top: 2.3923cqw; left: 2.3923cqw; border-top-width: 1px; border-left-width: 1px; }
-    .reg-tr { top: 2.3923cqw; right: 2.3923cqw; border-top-width: 1px; border-right-width: 1px; }
-    .reg-bl { bottom: 2.3923cqw; left: 2.3923cqw; border-bottom-width: 1px; border-left-width: 1px; }
-    .reg-br { bottom: 2.3923cqw; right: 2.3923cqw; border-bottom-width: 1px; border-right-width: 1px; }
+    .reg-tl { border-top-width: 1px; border-left-width: 1px; }
+    .reg-tr { border-top-width: 1px; border-right-width: 1px; }
+    .reg-bl { border-bottom-width: 1px; border-left-width: 1px; }
+    .reg-br { border-bottom-width: 1px; border-right-width: 1px; }
 
-    /* Monogram Path Reveal Animation */
+    /* Monogram Path Unveil Animation */
     @keyframes monogramUnveil {
       0% {
         opacity: 0;
@@ -159,22 +297,21 @@
       animation: monogramUnveil 1.25s cubic-bezier(0.16, 1, 0.3, 1) 0.05s forwards;
     }
 
-    /* Exact Proportional Display Headline Typography (5.263cqw / 88px at 1672x941) */
+    /* Display Headline Base Styling */
     .poetic-headline {
       font-family: 'Cormorant Garamond', serif;
-      font-size: 5.263cqw;
       font-weight: 300;
-      line-height: 0.94;
+      line-height: 0.95;
       letter-spacing: -0.02em;
       color: #EAE3DC;
-      text-shadow: 0 0.24cqw 1.67cqw rgba(16, 16, 16, 0.45);
+      text-shadow: 0 4px 28px rgba(16, 16, 16, 0.55);
     }
 
-    /* Staggered Fade-In Reveal on Load (Static Background Photo) */
+    /* Staggered Architectural Reveal on Load */
     @keyframes architecturalFadeIn {
       0% {
         opacity: 0;
-        transform: translateY(0.48cqw);
+        transform: translateY(8px);
       }
       100% {
         opacity: 1;
@@ -193,16 +330,17 @@
     .delay-5 { animation-delay: 0.50s; }
     .delay-6 { animation-delay: 0.62s; }
 
-    /* Minimalist Link Hairline Underline Transition */
+    /* Minimalist Hairline Underline Hover Transition */
     .editorial-link {
       position: relative;
-      display: inline-block;
+      display: inline-flex;
+      align-items: center;
     }
     .editorial-link::after {
       content: '';
       position: absolute;
       left: 0;
-      bottom: -0.18cqw;
+      bottom: 6px;
       width: 100%;
       height: 1px;
       background-color: #EAE3DC;
@@ -210,18 +348,23 @@
       transform-origin: right center;
       transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
     }
+    @media (min-aspect-ratio: 11/10) {
+      .editorial-link::after {
+        bottom: -3px;
+      }
+    }
     .editorial-link:hover::after {
       transform: scaleX(1);
       transform-origin: left center;
     }
 
-    /* Gentle Horizontal Validation Shake */
+    /* Horizontal Validation Shake */
     @keyframes gentleShake {
       0%, 100% { transform: translateX(0); }
-      20% { transform: translateX(-0.36cqw); }
-      40% { transform: translateX(0.36cqw); }
-      60% { transform: translateX(-0.24cqw); }
-      80% { transform: translateX(0.24cqw); }
+      20% { transform: translateX(-6px); }
+      40% { transform: translateX(6px); }
+      60% { transform: translateX(-4px); }
+      80% { transform: translateX(4px); }
     }
     .animate-shake {
       animation: gentleShake 0.42s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
@@ -232,7 +375,7 @@
     input:-webkit-autofill:hover,
     input:-webkit-autofill:focus {
       -webkit-text-fill-color: #EAE3DC;
-      -webkit-box-shadow: 0 0 0px 1000px rgba(16, 16, 16, 0.9) inset;
+      -webkit-box-shadow: 0 0 0px 1000px rgba(16, 16, 16, 0.92) inset;
       transition: background-color 5000s ease-in-out 0s;
     }
   </style>
@@ -240,33 +383,33 @@
 <body class="select-none">
 
   <!-- =====================================================================
-       EXACT 1672 x 941 PIXEL RATIO PROPORTIONAL STAGE (#lakabyStage)
+       DUAL-RATIO RESPONSIVE EDITORIAL STAGE (#lakabyStage)
        ===================================================================== -->
   <main id="lakabyStage" aria-label="LAKABY Pre-Launch Stage">
 
-    <!-- LAYER 0: 100% NATIVE RETINA EDGE-TO-EDGE 1672x941 CAMPAIGN PHOTOGRAPH -->
-    <div id="editorial-stage" class="editorial-stage" aria-hidden="true">
+    <!-- DESKTOP / LANDSCAPE: 16:9 FULL-BLEED CAMPAIGN LAYER -->
+    <div class="desktop-hero-layer" aria-hidden="true">
       <img
-        id="heroBg"
+        id="heroBgDesktop"
         src="https://i.postimg.cc/Rh65P3QH/lakaby.png"
         alt="LAKABY Editorial Campaign"
-        class="editorial-photo"
+        class="native-editorial-img"
         decoding="async"
         fetchpriority="high"
       />
     </div>
 
-    <!-- LAYER 1: LOCALIZED SOFT RADIAL CENTER SCRIM -->
-    <div class="center-radial-scrim" aria-hidden="true"></div>
+    <!-- DESKTOP / LANDSCAPE: LOCALIZED SOFT RADIAL CENTER SCRIM -->
+    <div class="desktop-center-scrim" aria-hidden="true"></div>
 
-    <!-- LAYER 2 & 3: INSET 1PX GALLERY FRAME & 14PX L-SHAPED REGISTRATION MARKS -->
+    <!-- OUTER 1PX INSET GALLERY BORDER & L-SHAPED REGISTRATION MARKS -->
     <div class="gallery-inset-frame" aria-hidden="true"></div>
     <div class="reg-bracket reg-tl" aria-hidden="true"></div>
     <div class="reg-bracket reg-tr" aria-hidden="true"></div>
     <div class="reg-bracket reg-bl" aria-hidden="true"></div>
     <div class="reg-bracket reg-br" aria-hidden="true"></div>
 
-    <!-- Hidden Local Photo File Input -->
+    <!-- Hidden Lossless Local Photo Input -->
     <input
       id="photoInput"
       type="file"
@@ -276,35 +419,31 @@
     />
 
     <!-- -------------------------------------------------------------------
-         TOP PERIMETER BAR (SCALED PROPORTIONALLY IN cqw)
+         TOP PERIMETER BAR (TOP-LEFT & TOP-RIGHT)
          ------------------------------------------------------------------- -->
-    <header
-      style="padding: 1.555cqw 1.914cqw 0 1.914cqw;"
-      class="relative z-10 w-full flex items-start justify-between reveal-step delay-6"
-    >
+    <header class="stage-header relative z-10 w-full flex items-start justify-between reveal-step delay-6">
       <!-- Top-Left Corner: ESSENTIALS, REDEFINED. above pulsing dot + PRIVATE PREVIEW -->
-      <div style="gap: 0.42cqw;" class="flex flex-col">
-        <p style="font-size: 0.658cqw;" class="font-normal uppercase tracking-[0.28em] text-bone leading-none">
+      <div class="flex flex-col gap-1.5">
+        <p class="text-[10px] sm:text-[11px] font-normal uppercase tracking-[0.28em] text-bone leading-none">
           ESSENTIALS, REDEFINED.
         </p>
-        <div style="gap: 0.48cqw;" class="flex items-center">
-          <span style="width: 0.478cqw; height: 0.478cqw;" class="relative flex shrink-0" aria-hidden="true">
+        <div class="flex items-center gap-2">
+          <span class="relative flex w-2 h-2 shrink-0" aria-hidden="true">
             <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-cognac opacity-80"></span>
-            <span style="width: 0.478cqw; height: 0.478cqw;" class="relative inline-flex rounded-full bg-cognac"></span>
+            <span class="relative inline-flex rounded-full w-2 h-2 bg-cognac"></span>
           </span>
-          <span style="font-size: 0.622cqw;" class="font-normal uppercase tracking-[0.24em] text-bone/85 leading-none">
+          <span class="text-[9.5px] sm:text-[10.5px] font-normal uppercase tracking-[0.24em] text-bone/85 leading-none">
             PRIVATE PREVIEW
           </span>
         </div>
       </div>
 
       <!-- Top-Right Corner: MANIFESTO + Discreet REPLACE PHOTO Trigger -->
-      <div style="gap: 1.256cqw;" class="flex items-center shrink-0">
+      <div class="flex items-center gap-3 sm:gap-5 shrink-0">
         <button
           id="open-manifesto-top"
           type="button"
-          style="font-size: 0.658cqw;"
-          class="editorial-link font-normal uppercase tracking-[0.26em] text-bone/90 hover:text-bone transition-colors cursor-pointer focus:outline-none"
+          class="editorial-link min-h-[36px] sm:min-h-[32px] text-[10px] sm:text-[11px] font-normal uppercase tracking-[0.26em] text-bone/90 hover:text-bone transition-colors cursor-pointer focus:outline-none"
         >
           MANIFESTO
         </button>
@@ -314,14 +453,13 @@
           type="button"
           title="Replace Photo"
           aria-label="Replace Photo"
-          style="gap: 0.42cqw; padding: 0.418cqw 0.718cqw;"
-          class="group inline-flex items-center border border-bone/25 bg-obsidian/65 backdrop-blur-md text-bone/80 hover:text-bone hover:border-bone/60 transition-colors duration-300 focus:outline-none cursor-pointer"
+          class="group inline-flex items-center justify-center gap-2 min-h-[34px] px-2.5 sm:px-3 py-1.5 border border-bone/25 bg-obsidian/70 backdrop-blur-md text-bone/85 hover:text-bone hover:border-bone/60 transition-colors duration-300 focus:outline-none cursor-pointer"
         >
-          <svg style="width: 0.837cqw; height: 0.837cqw;" class="shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
             <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>
             <circle cx="12" cy="13" r="4"></circle>
           </svg>
-          <span style="font-size: 0.598cqw;" class="font-normal uppercase tracking-[0.24em] leading-none">
+          <span class="hidden sm:inline text-[10px] font-normal uppercase tracking-[0.24em] leading-none">
             REPLACE PHOTO
           </span>
         </button>
@@ -329,19 +467,38 @@
     </header>
 
     <!-- -------------------------------------------------------------------
+         MOBILE & PORTRAIT: REFRAMED ARCHITECTURAL 4:3 GALLERY STAGE
+         ------------------------------------------------------------------- -->
+    <div class="mobile-gallery-wrapper reveal-step delay-1" aria-hidden="true">
+      <img
+        id="heroBgMobile"
+        src="https://i.postimg.cc/qqhGChW1/lakaby-fashion.png"
+        alt="LAKABY Editorial Campaign"
+        class="native-editorial-img"
+        decoding="async"
+        fetchpriority="high"
+      />
+      <!-- Corner Registration Brackets Inside 4:3 Gallery Frame -->
+      <div class="frame-bracket fb-tl"></div>
+      <div class="frame-bracket fb-tr"></div>
+      <div class="frame-bracket fb-bl"></div>
+      <div class="frame-bracket fb-br"></div>
+      <!-- Delicate Bottom Vignette Transition into #101010 Lower Stage -->
+      <div class="mobile-frame-vignette"></div>
+    </div>
+
+    <!-- -------------------------------------------------------------------
          CENTERPIECE LOCKUP & FROSTED-OBSIDIAN WAITLIST FORM
          ------------------------------------------------------------------- -->
     <section
       aria-label="LAKABY Launch"
-      style="max-width: 43.06cqw;"
-      class="relative z-10 w-full mx-auto flex flex-col items-center text-center my-auto"
+      class="stage-centerpiece relative z-10 w-full max-w-[720px] mx-auto flex flex-col items-center text-center"
     >
 
-      <!-- 1. Custom Inline SVG Notched 'Λ' Monogram (2.033cqw x 2.273cqw / 34px x 38px) -->
-      <div style="margin-bottom: 0.778cqw;" class="reveal-step delay-1">
+      <!-- 1. Custom Inline SVG Notched 'Λ' Monogram (28px x 32px mobile, 34px x 38px desktop) -->
+      <div class="mb-2.5 sm:mb-3.5 reveal-step delay-1">
         <svg
-          style="width: 2.033cqw; height: 2.273cqw;"
-          class="text-bone"
+          class="w-[28px] h-[32px] md:w-[34px] md:h-[38px] text-bone"
           viewBox="0 0 60 66"
           fill="none"
           xmlns="http://www.w3.org/2000/svg"
@@ -355,11 +512,10 @@
         </svg>
       </div>
 
-      <!-- 2. Custom Inline SVG Geometric Wordmark "L Λ K Λ B Y" (11.722cqw x 1.316cqw / 196px x 22px) -->
-      <div style="margin-bottom: 1.076cqw;" class="reveal-step delay-2">
+      <!-- 2. Custom Inline SVG Geometric Wordmark "L Λ K Λ B Y" (164px x 18px mobile, 196px x 22px desktop) -->
+      <div class="mb-3.5 sm:mb-4 reveal-step delay-2">
         <svg
-          style="width: 11.722cqw; height: 1.316cqw;"
-          class="text-bone mx-auto"
+          class="w-[164px] h-[18px] md:w-[196px] md:h-[22px] text-bone mx-auto"
           viewBox="0 0 364 26"
           fill="none"
           xmlns="http://www.w3.org/2000/svg"
@@ -381,43 +537,37 @@
         </svg>
       </div>
 
-      <!-- 3. Subtle 1px Horizontal Hairline Accent (2.632cqw / 44px wide) -->
+      <!-- 3. Subtle 44px x 1px Horizontal Hairline Divider -->
       <div
-        style="width: 2.632cqw; height: 1px; margin-bottom: 1.076cqw; background: rgba(234, 227, 220, 0.34);"
-        class="reveal-step delay-3"
+        class="w-[44px] h-[1px] mb-3.5 sm:mb-4 reveal-step delay-3"
+        style="background: rgba(234, 227, 220, 0.34);"
         aria-hidden="true"
       ></div>
 
-      <!-- 4. Micro-Eyebrow in Montserrat (0.688cqw / 11.5px, uppercase, tracking 0.34em) -->
-      <p
-        style="font-size: 0.688cqw; margin-bottom: 0.718cqw;"
-        class="font-sans font-medium uppercase tracking-[0.34em] text-bone/[0.88] leading-relaxed pl-[0.34em] reveal-step delay-3"
-      >
+      <!-- 4. Micro-Eyebrow in Montserrat (10px mobile / 11.5px desktop, uppercase, tracking 0.3em) -->
+      <p class="font-sans text-[10px] md:text-[11.5px] font-medium uppercase tracking-[0.3em] text-bone/[0.88] leading-relaxed pl-[0.3em] mb-2 sm:mb-3 reveal-step delay-3">
         THE WAIT IS PART OF THE STORY
       </p>
 
-      <!-- 5. Display Headline in Cormorant Garamond Light (5.263cqw / 88px at 1672x941) -->
-      <h1 style="margin-bottom: 0.897cqw;" class="poetic-headline reveal-step delay-4">
+      <!-- 5. Display Headline in Cormorant Garamond Light -->
+      <h1 class="poetic-headline mb-2.5 sm:mb-3.5 reveal-step delay-4">
         <span class="block font-light">Something</span>
-        <span class="block font-light">is <span style="font-style: italic; font-weight: 300;">taking shape.</span></span>
+        <span class="block font-light">is <span class="italic font-normal">taking shape.</span></span>
       </h1>
 
-      <!-- 6. Poetic Subtitle in Montserrat Light (0.837cqw / 14px, tracking 0.06em) -->
-      <p
-        style="font-size: 0.837cqw; max-width: 26.32cqw; margin-bottom: 1.435cqw;"
-        class="font-sans font-light tracking-[0.06em] text-bone/[0.82] leading-relaxed reveal-step delay-4"
-      >
+      <!-- 6. Subtitle in Montserrat Light (12.5px mobile / 14px desktop) -->
+      <p class="font-sans text-[12.5px] md:text-[14px] font-light tracking-[0.06em] text-bone/[0.82] leading-relaxed max-w-[440px] mb-4 sm:mb-6 reveal-step delay-4">
         Quiet silhouettes, tactile craft, and enduring form.
       </p>
 
-      <!-- 7. Frosted-Obsidian Waitlist Form (25.12cqw / 420px wide, 2.99cqw / 50px tall) -->
-      <div style="max-width: 25.12cqw;" class="w-full reveal-step delay-5">
+      <!-- 7. Frosted-Obsidian Waitlist Form (max-w-420px, 48px mobile / 50px desktop) -->
+      <div class="w-full max-w-[420px] reveal-step delay-5">
         <div id="waitlist-form-wrap" class="transition-opacity duration-300">
           <form id="waitlist-form" novalidate class="w-full">
             <div
               id="input-group"
-              style="height: 2.99cqw; background: rgba(16, 16, 16, 0.72); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border: 1px solid rgba(234, 227, 220, 0.28);"
-              class="flex items-center justify-between w-full overflow-hidden transition-colors duration-300 focus-within:border-bone/75"
+              style="background: rgba(16, 16, 16, 0.72); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border: 1px solid rgba(234, 227, 220, 0.28);"
+              class="flex items-center justify-between w-full h-[48px] md:h-[50px] overflow-hidden transition-colors duration-300 focus-within:border-bone/75"
             >
               <input
                 id="waitlist-email"
@@ -426,20 +576,17 @@
                 autocomplete="email"
                 aria-label="Enter your email for private access"
                 placeholder="Enter your email for private access"
-                style="padding-left: 1.076cqw; padding-right: 1.076cqw; font-size: 0.778cqw;"
-                class="w-full h-full bg-transparent font-sans font-light not-italic text-bone placeholder:text-bone/60 placeholder:not-italic focus:outline-none select-text"
+                class="w-full h-full px-4 bg-transparent font-sans text-[16px] md:text-[13px] font-light not-italic text-bone placeholder:text-bone/60 placeholder:not-italic focus:outline-none select-text"
               />
 
-              <!-- Flush Right Submit Button (width 3.23cqw / 54px, background #EAE3DC, color #101010) -->
+              <!-- Flush Right Submit Button (52px wide, #EAE3DC fill, #101010 arrow) -->
               <button
                 type="submit"
                 aria-label="Submit email for private access"
-                style="width: 3.23cqw; height: 2.99cqw;"
-                class="group shrink-0 bg-bone text-obsidian flex items-center justify-center hover:bg-white transition-colors duration-300 focus:outline-none cursor-pointer"
+                class="group w-[52px] h-full shrink-0 bg-bone text-obsidian flex items-center justify-center hover:bg-white transition-colors duration-300 focus:outline-none cursor-pointer"
               >
                 <svg
-                  style="width: 1.017cqw; height: 1.017cqw;"
-                  class="transition-transform duration-300 ease-out group-hover:translate-x-[0.18cqw]"
+                  class="w-[17px] h-[17px] transition-transform duration-300 ease-out group-hover:translate-x-[3px]"
                   viewBox="0 0 24 24"
                   fill="none"
                   stroke="#101010"
@@ -458,17 +605,16 @@
         <!-- Confirmation State -->
         <div
           id="waitlist-success"
-          style="min-height: 2.99cqw; padding: 0.718cqw 1.076cqw; background: rgba(16, 16, 16, 0.80); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border: 1px solid rgba(234, 227, 220, 0.28);"
-          class="hidden opacity-0 transition-opacity duration-50 flex flex-col items-center justify-center"
+          style="background: rgba(16, 16, 16, 0.82); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border: 1px solid rgba(234, 227, 220, 0.28);"
+          class="hidden opacity-0 transition-opacity duration-500 min-h-[48px] md:min-h-[50px] px-4 py-3 flex flex-col items-center justify-center"
         >
-          <p style="font-size: 0.646cqw;" class="font-medium uppercase tracking-[0.2em] text-bone leading-relaxed">
+          <p class="text-[10.5px] md:text-[11px] font-medium uppercase tracking-[0.2em] text-bone leading-relaxed">
             YOU ARE ON THE PRIVATE LIST &mdash; WE WILL REACH OUT BEFORE LAUNCH.
           </p>
           <button
             id="reset-waitlist-btn"
             type="button"
-            style="margin-top: 0.24cqw; font-size: 0.586cqw;"
-            class="font-normal uppercase tracking-[0.24em] text-bone/60 hover:text-bone underline underline-offset-4 transition-colors cursor-pointer focus:outline-none"
+            class="mt-1.5 text-[10px] font-normal uppercase tracking-[0.24em] text-bone/60 hover:text-bone underline underline-offset-4 transition-colors cursor-pointer focus:outline-none"
           >
             Reset
           </button>
@@ -478,30 +624,26 @@
     </section>
 
     <!-- -------------------------------------------------------------------
-         BOTTOM PERIMETER BAR (SCALED PROPORTIONALLY IN cqw)
+         BOTTOM PERIMETER BAR (BOTTOM-LEFT & BOTTOM-RIGHT)
          ------------------------------------------------------------------- -->
-    <footer
-      style="padding: 0 1.914cqw 1.555cqw 1.914cqw;"
-      class="relative z-10 w-full flex items-end justify-between reveal-step delay-6"
-    >
+    <footer class="stage-footer relative z-10 w-full flex items-end justify-between reveal-step delay-6">
       <!-- Bottom-Left Corner: Stacked LAUNCHING SOON above © 2026 LAKABY -->
-      <div style="gap: 0.36cqw;" class="flex flex-col items-start">
-        <span style="font-size: 0.658cqw;" class="font-normal uppercase tracking-[0.28em] text-bone leading-none">
+      <div class="flex flex-col items-start gap-1.5 pb-1.5 sm:pb-0">
+        <span class="text-[10px] sm:text-[11px] font-normal uppercase tracking-[0.28em] text-bone leading-none">
           LAUNCHING SOON
         </span>
-        <span style="font-size: 0.598cqw;" class="font-normal uppercase tracking-[0.22em] text-bone/[0.55] leading-none">
+        <span class="text-[9.5px] sm:text-[10px] font-normal uppercase tracking-[0.22em] text-bone/[0.55] leading-none">
           &copy; 2026 LAKABY
         </span>
       </div>
 
       <!-- Bottom-Right Corner: INSTAGRAM and FACEBOOK -->
-      <nav aria-label="Social Links" style="gap: 1.376cqw;" class="flex items-center">
+      <nav aria-label="Social Links" class="flex items-center gap-4 sm:gap-6">
         <a
           href="https://instagram.com"
           target="_blank"
           rel="noopener noreferrer"
-          style="font-size: 0.658cqw;"
-          class="editorial-link font-normal uppercase tracking-[0.26em] text-bone/85 hover:text-bone transition-colors"
+          class="editorial-link min-h-[44px] sm:min-h-0 text-[10px] sm:text-[11px] font-normal uppercase tracking-[0.26em] text-bone/85 hover:text-bone transition-colors"
         >
           INSTAGRAM
         </a>
@@ -509,155 +651,170 @@
           href="https://facebook.com"
           target="_blank"
           rel="noopener noreferrer"
-          style="font-size: 0.658cqw;"
-          class="editorial-link font-normal uppercase tracking-[0.26em] text-bone/85 hover:text-bone transition-colors"
+          class="editorial-link min-h-[44px] sm:min-h-0 text-[10px] sm:text-[11px] font-normal uppercase tracking-[0.26em] text-bone/85 hover:text-bone transition-colors"
         >
           FACEBOOK
         </a>
       </nav>
     </footer>
 
-    <!-- ===================================================================
-         INTERACTIVE MANIFESTO & TACTILE MATERIAL PALETTE MODAL (SCOPED IN STAGE)
-         =================================================================== -->
-    <div
-      id="manifesto-modal"
-      role="dialog"
-      aria-modal="true"
-      aria-labelledby="manifesto-heading"
-      style="padding: 1.5cqw; background: rgba(16, 16, 16, 0.88); backdrop-filter: blur(22px); -webkit-backdrop-filter: blur(22px);"
-      class="absolute inset-0 z-50 hidden items-center justify-center opacity-0 transition-opacity duration-300"
-    >
-      <div
-        id="manifesto-card"
-        style="max-width: 32.3cqw; padding: 2.63cqw 2.63cqw; background: rgba(16, 16, 16, 0.94); border: 1px solid rgba(234, 227, 220, 0.18);"
-        class="relative w-full text-center shadow-2xl transform translate-y-2 transition-transform duration-300"
-      >
-        <!-- Close Button (×) -->
-        <button
-          id="close-manifesto-btn"
-          type="button"
-          aria-label="Close Manifesto Modal"
-          style="top: 0.96cqw; right: 0.96cqw; padding: 0.48cqw; font-size: 1.196cqw;"
-          class="absolute text-bone/65 hover:text-bone transition-colors cursor-pointer focus:outline-none leading-none"
-        >
-          &times;
-        </button>
-
-        <!-- Notched Λ Emblem -->
-        <div style="margin-bottom: 0.96cqw;" class="flex justify-center">
-          <svg style="width: 1.435cqw; height: 1.675cqw;" class="text-bone" viewBox="0 0 60 66" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-            <path d="M30 3L3 63H12.2L30 22.8L44.2 54.5H36.8L40.4 63H57L30 3Z" fill="#EAE3DC" />
-          </svg>
-        </div>
-
-        <p style="font-size: 1.017cqw; margin-bottom: 0.24cqw;" class="font-serif italic text-taupe tracking-[0.04em]">
-          The House Philosophy
-        </p>
-        <h2
-          id="manifesto-heading"
-          style="font-size: 0.658cqw; margin-bottom: 1.196cqw;"
-          class="font-normal uppercase tracking-[0.34em] text-bone/75 pl-[0.34em]"
-        >
-          MANIFESTO &middot; MATERIAL ARCHIVE
-        </h2>
-
-        <!-- Brand Statement -->
-        <p style="font-size: 0.927cqw; max-width: 26.6cqw;" class="font-light text-bone leading-[1.8] tracking-[0.01em] mx-auto">
-          LAKABY is a contemporary fashion house built around elevated essentials. Clean architecture, thoughtful craftsmanship, and understated form&mdash;designed to move seamlessly from garment to detail.
-        </p>
-
-        <!-- Hairline Separator -->
-        <div style="width: 2.39cqw; height: 1px; margin-top: 1.435cqw; margin-bottom: 1.435cqw;" class="bg-bone/20 mx-auto" aria-hidden="true"></div>
-
-        <!-- Interactive 5-Swatch Tactile Material Palette -->
-        <div class="text-left">
-          <div style="margin-bottom: 0.718cqw;" class="flex items-center justify-between">
-            <span style="font-size: 0.598cqw;" class="font-normal uppercase tracking-[0.28em] text-bone/60">
-              TACTILE MATERIAL PALETTE
-            </span>
-            <span id="swatch-hex-readout" style="font-size: 0.622cqw;" class="font-normal uppercase tracking-[0.22em] text-bone tabular-nums">
-              RAW BONE &middot; #EAE3DC
-            </span>
-          </div>
-
-          <!-- 5 Swatches -->
-          <div id="swatch-bar" style="gap: 0.598cqw; margin-bottom: 0.837cqw;" class="grid grid-cols-5">
-            <button
-              type="button"
-              data-name="RAW BONE"
-              data-hex="#EAE3DC"
-              data-note="Unbleached organic cotton, raw alabaster linen, and architectural limestone."
-              style="height: 2.632cqw; background-color: #EAE3DC;"
-              aria-label="Raw Bone #EAE3DC"
-              class="swatch-btn ring-1 ring-bone ring-offset-2 ring-offset-obsidian transition-transform duration-200 hover:scale-[1.03] cursor-pointer focus:outline-none"
-            ></button>
-            <button
-              type="button"
-              data-name="WARM CONCRETE"
-              data-hex="#8E7F72"
-              data-note="Sun-cast travertine concrete, brushed mineral twill, and muted earth."
-              style="height: 2.632cqw; background-color: #8E7F72;"
-              aria-label="Warm Concrete #8E7F72"
-              class="swatch-btn border border-bone/20 transition-transform duration-200 hover:scale-[1.03] cursor-pointer focus:outline-none"
-            ></button>
-            <button
-              type="button"
-              data-name="SADDLE COGNAC"
-              data-hex="#7A401B"
-              data-note="Full-grain burnished saddle hide, warm amber patina, and tactile edge paint."
-              style="height: 2.632cqw; background-color: #7A401B;"
-              aria-label="Saddle Cognac #7A401B"
-              class="swatch-btn border border-bone/20 transition-transform duration-200 hover:scale-[1.03] cursor-pointer focus:outline-none"
-            ></button>
-            <button
-              type="button"
-              data-name="ROASTED ESPRESSO"
-              data-hex="#29201A"
-              data-note="Deep roasted umber leather, dense gabardine weave, and late-afternoon shadow."
-              style="height: 2.632cqw; background-color: #29201A;"
-              aria-label="Roasted Espresso #29201A"
-              class="swatch-btn border border-bone/20 transition-transform duration-200 hover:scale-[1.03] cursor-pointer focus:outline-none"
-            ></button>
-            <button
-              type="button"
-              data-name="MATTE OBSIDIAN"
-              data-hex="#101010"
-              data-note="Matte volcanic wool, structured outerwear drape, and quiet monochrome depth."
-              style="height: 2.632cqw; background-color: #101010;"
-              aria-label="Matte Obsidian #101010"
-              class="swatch-btn border border-bone/25 transition-transform duration-200 hover:scale-[1.03] cursor-pointer focus:outline-none"
-            ></button>
-          </div>
-
-          <!-- Texture Note Readout -->
-          <p id="swatch-mood-note" style="font-size: 0.897cqw; min-height: 2.51cqw;" class="font-serif italic text-bone/85 leading-relaxed">
-            Unbleached organic cotton, raw alabaster linen, and architectural limestone.
-          </p>
-        </div>
-      </div>
-    </div>
-
   </main>
 
   <!-- =====================================================================
-       JAVASCRIPT: SILENT IMAGE FALLBACK, PHOTO REPLACE, WAITLIST & MODAL
+       INTERACTIVE MANIFESTO & TACTILE MATERIAL PALETTE MODAL
+       ===================================================================== -->
+  <div
+    id="manifesto-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="manifesto-heading"
+    style="background: rgba(16, 16, 16, 0.90); backdrop-filter: blur(22px); -webkit-backdrop-filter: blur(22px);"
+    class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6 opacity-0 transition-opacity duration-300"
+  >
+    <div
+      id="manifesto-card"
+      style="background: rgba(16, 16, 16, 0.95); border: 1px solid rgba(234, 227, 220, 0.18);"
+      class="relative w-full max-w-[540px] px-6 py-8 sm:px-11 sm:py-11 text-center shadow-2xl transform translate-y-2 transition-transform duration-300"
+    >
+      <!-- Close Button (×) -->
+      <button
+        id="close-manifesto-btn"
+        type="button"
+        aria-label="Close Manifesto Modal"
+        class="absolute top-3.5 right-3.5 w-10 h-10 flex items-center justify-center text-bone/65 hover:text-bone transition-colors cursor-pointer focus:outline-none text-xl leading-none"
+      >
+        &times;
+      </button>
+
+      <!-- Notched Λ Emblem -->
+      <div class="mb-4 flex justify-center">
+        <svg class="w-6 h-7 text-bone" viewBox="0 0 60 66" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M30 3L3 63H12.2L30 22.8L44.2 54.5H36.8L40.4 63H57L30 3Z" fill="#EAE3DC" />
+        </svg>
+      </div>
+
+      <p class="font-serif italic text-[17px] text-taupe tracking-[0.04em] mb-1">
+        The House Philosophy
+      </p>
+      <h2
+        id="manifesto-heading"
+        class="text-[10.5px] font-normal uppercase tracking-[0.34em] text-bone/75 mb-5 pl-[0.34em]"
+      >
+        MANIFESTO &middot; MATERIAL ARCHIVE
+      </h2>
+
+      <!-- Brand Statement -->
+      <p class="text-[14px] sm:text-[15.5px] font-light text-bone leading-[1.8] tracking-[0.01em] max-w-[445px] mx-auto">
+        LAKABY is a contemporary fashion house built around elevated essentials. Clean architecture, thoughtful craftsmanship, and understated form&mdash;designed to move seamlessly from garment to detail.
+      </p>
+
+      <!-- Hairline Separator -->
+      <div class="w-10 h-[1px] bg-bone/20 mx-auto my-6" aria-hidden="true"></div>
+
+      <!-- Interactive 5-Swatch Tactile Material Palette -->
+      <div class="text-left">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <span class="text-[9.5px] font-normal uppercase tracking-[0.28em] text-bone/60">
+            TACTILE MATERIAL PALETTE
+          </span>
+          <span id="swatch-hex-readout" class="text-[10px] font-normal uppercase tracking-[0.22em] text-bone tabular-nums">
+            RAW BONE &middot; #EAE3DC
+          </span>
+        </div>
+
+        <!-- 5 Swatches -->
+        <div id="swatch-bar" class="grid grid-cols-5 gap-2 sm:gap-2.5 mb-3.5">
+          <button
+            type="button"
+            data-name="RAW BONE"
+            data-hex="#EAE3DC"
+            data-note="Unbleached organic cotton, raw alabaster linen, and architectural limestone."
+            style="background-color: #EAE3DC;"
+            aria-label="Raw Bone #EAE3DC"
+            class="swatch-btn h-11 sm:h-12 ring-1 ring-bone ring-offset-2 ring-offset-obsidian transition-transform duration-200 hover:scale-[1.03] cursor-pointer focus:outline-none"
+          ></button>
+          <button
+            type="button"
+            data-name="WARM CONCRETE"
+            data-hex="#8E7F72"
+            data-note="Sun-cast travertine concrete, brushed mineral twill, and muted earth."
+            style="background-color: #8E7F72;"
+            aria-label="Warm Concrete #8E7F72"
+            class="swatch-btn h-11 sm:h-12 border border-bone/20 transition-transform duration-200 hover:scale-[1.03] cursor-pointer focus:outline-none"
+          ></button>
+          <button
+            type="button"
+            data-name="SADDLE COGNAC"
+            data-hex="#7A401B"
+            data-note="Full-grain burnished saddle hide, warm amber patina, and tactile edge paint."
+            style="background-color: #7A401B;"
+            aria-label="Saddle Cognac #7A401B"
+            class="swatch-btn h-11 sm:h-12 border border-bone/20 transition-transform duration-200 hover:scale-[1.03] cursor-pointer focus:outline-none"
+          ></button>
+          <button
+            type="button"
+            data-name="ROASTED ESPRESSO"
+            data-hex="#29201A"
+            data-note="Deep roasted umber leather, dense gabardine weave, and late-afternoon shadow."
+            style="background-color: #29201A;"
+            aria-label="Roasted Espresso #29201A"
+            class="swatch-btn h-11 sm:h-12 border border-bone/20 transition-transform duration-200 hover:scale-[1.03] cursor-pointer focus:outline-none"
+          ></button>
+          <button
+            type="button"
+            data-name="MATTE OBSIDIAN"
+            data-hex="#101010"
+            data-note="Matte volcanic wool, structured outerwear drape, and quiet monochrome depth."
+            style="background-color: #101010;"
+            aria-label="Matte Obsidian #101010"
+            class="swatch-btn h-11 sm:h-12 border border-bone/25 transition-transform duration-200 hover:scale-[1.03] cursor-pointer focus:outline-none"
+          ></button>
+        </div>
+
+        <!-- Texture Note Readout -->
+        <p id="swatch-mood-note" class="font-serif italic text-[15px] text-bone/85 leading-relaxed min-h-[42px]">
+          Unbleached organic cotton, raw alabaster linen, and architectural limestone.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       JAVASCRIPT: DUAL-RATIO IMAGE FALLBACK, LOSSLESS UPLOADER, WAITLIST & MODAL
        ===================================================================== -->
   <script>
     (function () {
       'use strict';
 
       /* -------------------------------------------------------------------
-         1. Silent External Fallback & Lossless Local Photo Uploader + Drag-Drop
+         1. Dual-Ratio Silent Cross-Fallback & Lossless Local Photo Uploader
          ------------------------------------------------------------------- */
-      const SILENT_FALLBACK_URL = 'https://images.unsplash.com/photo-1509631179647-0177331693ae?auto=format&fit=crop&w=3840&q=100';
+      const DESKTOP_CAMPAIGN_URL = 'https://i.postimg.cc/Rh65P3QH/lakaby.png';
+      const MOBILE_CAMPAIGN_URL = 'https://i.postimg.cc/qqhGChW1/lakaby-fashion.png';
+
       const stage = document.getElementById('lakabyStage');
-      const heroBg = document.getElementById('heroBg');
+      const heroBgDesktop = document.getElementById('heroBgDesktop');
+      const heroBgMobile = document.getElementById('heroBgMobile');
       const uploadTrigger = document.getElementById('bg-upload-trigger');
       const photoInput = document.getElementById('photoInput');
 
       let activeObjectUrl = null;
-      let fallbackUsed = false;
+      let desktopFallbackTried = false;
+      let mobileFallbackTried = false;
+
+      heroBgDesktop.addEventListener('error', function () {
+        if (!desktopFallbackTried && !activeObjectUrl) {
+          desktopFallbackTried = true;
+          heroBgDesktop.src = MOBILE_CAMPAIGN_URL;
+        }
+      });
+
+      heroBgMobile.addEventListener('error', function () {
+        if (!mobileFallbackTried && !activeObjectUrl) {
+          mobileFallbackTried = true;
+          heroBgMobile.src = DESKTOP_CAMPAIGN_URL;
+        }
+      });
 
       function applyLocalFile(file) {
         if (!file || !file.type || !file.type.startsWith('image/')) return;
@@ -665,15 +822,9 @@
           URL.revokeObjectURL(activeObjectUrl);
         }
         activeObjectUrl = URL.createObjectURL(file);
-        heroBg.src = activeObjectUrl;
+        heroBgDesktop.src = activeObjectUrl;
+        heroBgMobile.src = activeObjectUrl;
       }
-
-      heroBg.addEventListener('error', function () {
-        if (!fallbackUsed && !activeObjectUrl) {
-          fallbackUsed = true;
-          heroBg.src = SILENT_FALLBACK_URL;
-        }
-      });
 
       uploadTrigger.addEventListener('click', function () {
         photoInput.click();
@@ -684,7 +835,7 @@
         applyLocalFile(file);
       });
 
-      /* Drag-and-drop lossless local image preview on #lakabyStage */
+      /* Full-Stage Drag-and-Drop Lossless Preview */
       ['dragenter', 'dragover'].forEach(function (evtName) {
         stage.addEventListener(evtName, function (e) {
           e.preventDefault();
